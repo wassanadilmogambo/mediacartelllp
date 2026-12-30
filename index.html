@@ -753,9 +753,11 @@ form .btn{margin-top:28px}
 // The site reads fully without this file. It marks the current section in the
 // section links, and runs the enquiry forms.
 
-// WHERE ENQUIRIES GO. To change the inbox, edit the address between the quotes.
-// If this is empty, the forms copy a message for LinkedIn and send nothing.
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/wassanadil@gmail.com';
+// WHERE ENQUIRIES GO. Web3Forms emails them to the address that owns the access key.
+// Paste the key between the quotes on the next line.
+// While it is empty, the forms copy a message for LinkedIn and send nothing.
+const WEB3FORMS_KEY = 'e560b10b-df76-4464-a39b-462059fe4425';
+const FORM_ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : '';
 {
   const byId = id => document.getElementById(id);
 
@@ -887,7 +889,8 @@ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/wassanadil@gmail.com';
       }
 
       if (f.dataset.label) data.set('Service', f.dataset.label);
-      data.set('_subject', `Website enquiry: ${data.get('Service')}`);
+      data.set('subject', `Website enquiry: ${data.get('Service')}`);
+      data.set('access_key', WEB3FORMS_KEY);
       button.disabled = true;
       status.textContent = 'Sending…';
       try {
